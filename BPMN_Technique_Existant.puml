@@ -1,0 +1,91 @@
+@startuml BPMN_Technique_Paiement_Existant
+!theme plain
+skinparam backgroundColor #FEFEFE
+
+title "Diagramme BPMN Technique - Processus Paiement (Existant)\nTour-Opérateur"
+
+' Participants (Swimlanes)
+|Client| as Client
+|Service Commercial| as Commercial
+|Service Comptabilité| as Comptabilite
+|Prestataires Bancaires| as Banques
+
+' Début du processus
+start
+:Commande de Voyage\navec Demande de Paiement;
+
+' Réception et vérification
+:Réception de la\nDemande de Paiement;
+:Saisie Manuelle de la\nCommande;
+
+' Vérification solvabilité
+:Vérification de la\nSolvabilité Client;
+note right : Consultation manuelle\ndes fichiers clients
+if "Solvable ?" then (Oui)
+    :Proposition des\nModes de Paiement;
+    split
+        :Calcul des Mensualités\navec Taux d'Intérêt;
+    split again
+        :Préparation Contrat\nde Paiement;
+    end split
+else (Non)
+    :Refus de la Demande;
+    note right : Client non solvable
+    end
+endif
+
+' Validation et signature
+:Saisie Manuelle du\nContrat de Paiement;
+:Validation Comptable;
+note right : Contrôle des montants\net conditions
+
+:Signature Manuelle\ndu Contrat;
+note right : Signature physique\nTémoin nécessaire
+
+' Traitement bancaire
+:Envoi aux Prestataires\nBancaires;
+:Traitement du Paiement;
+note right : Vérification technique\nExécution transaction
+
+' Confirmation et suivi
+:Confirmation du\nPaiement;
+:Archivage des\nDocuments;
+note right : Classement physique\nNumérisation partielle
+
+' Suivi des paiements
+:Suivi des Échéances\net Relances;
+note right : Suivi manuel\nRelances téléphoniques
+
+' Fin du processus
+stop
+
+' Styles BPMN
+skinparam {
+    Activity {
+        BackgroundColor #FFFFE0
+        BorderColor #333333
+        FontSize 10
+    }
+
+    Start {
+        BackgroundColor #32CD32
+        BorderColor #333333
+    }
+
+    End {
+        BackgroundColor #FF6347
+        BorderColor #333333
+    }
+
+    Actor {
+        BackgroundColor #E6F3FF
+        BorderColor #0066CC
+    }
+
+    Note {
+        BackgroundColor #FFFFE0
+        BorderColor #999999
+    }
+}
+
+@enduml

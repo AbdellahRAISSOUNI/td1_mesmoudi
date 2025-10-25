@@ -1,0 +1,73 @@
+@startuml Index_Tous_Diagrammes
+title "INDEX - DIAGRAMMES PLANTUML\nPROJET USI - TOUR-OPÉRATEUR"
+
+' Container principal
+package "DIAGRAMMES PLANTUML - PAIEMENT" as Diagrammes #LightBlue {
+
+    package "1. BPMN - PROCESSUS EXISTANT" as BPMN1 #LightGreen {
+        file "BPMN_Procesus_Existant.puml" as BPMNExistant
+        file "BPMN_Technique_Existant.puml" as BPMNTechExistant
+        note right : Processus manuel\n6 étapes principales\nSwimlanes acteurs
+    }
+
+    package "2. BPMN - PROCESSUS CIBLE" as BPMN2 #LightCoral {
+        file "BPMN_Procesus_Cible.puml" as BPMNCible
+        file "BPMN_Technique_Cible.puml" as BPMNTechCible
+        note right : Processus digital\n7 étapes automatisées\nAPI et IA
+    }
+
+    package "3. DIAGRAMME ISHIKAWA" as Ishikawa #LightYellow {
+        file "Ishikawa_Objectifs_SI.puml" as Fishbone
+        note right : 5M Analysis\nCauses racines\nNon-digitalisation
+    }
+
+    package "4. CARTOGRAPHIE FONCTIONNELLE" as Carto #LightPink {
+        file "Cartographie_Fonctionnelle.puml" as Cartographie
+        note right : Acteurs et flux\nFront/Middle/Back Office\nSystèmes intégrés
+    }
+
+    package "5. MATRICE CORRESPONDANCE" as Matrice #LightCyan {
+        file "Matrice_Correspondance.puml" as Matrix
+        note right : Processus vs Objectifs\nPriorités et KPI\nIndicateurs mesurables
+    }
+
+    package "6. ARCHITECTURE SYSTÈME" as Arch #LightGray {
+        file "Architecture_Systeme.puml" as SystemArch
+        note right : Architecture technique\nAWS/Azure components\nFlux de données
+    }
+}
+
+' Instructions de génération
+note as Instructions
+    **GÉNÉRATION DES DIAGRAMMES :**
+
+    1. Installer PlantUML
+    2. Utiliser VS Code avec extension PlantUML
+    3. Ou utiliser le site web plantuml.com
+    4. Copier le code .puml dans l'éditeur
+    5. Exporter en PNG/SVG/PDF
+
+    **COMMANDES UTILES :**
+    - java -jar plantuml.jar *.puml
+    - Génère tous les diagrammes
+end note
+
+' Métriques du projet
+note as Metrics
+    **RÉCAPITULATIF :**
+    - 8 diagrammes PlantUML
+    - 4 types de modélisation
+    - Couverture complète du TD
+    - Conforme norme BPMN 2.0
+    - Prêt pour présentation
+end note
+
+' Liens entre diagrammes
+BPMNExistant --> BPMNCible : TRANSFORMATION
+Cartographie --> BPMNExistant : DÉTAILLE
+Cartographie --> BPMNCible : CIBLE
+Ishikawa --> BPMNCible : RÉSOLUTION
+Matrix --> BPMNCible : MESURE
+SystemArch --> BPMNCible : SUPPORTE
+
+@enduml

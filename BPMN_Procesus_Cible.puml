@@ -1,0 +1,93 @@
+@startuml BPMN_Procesus_Paiement_Cible
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v19.0/dist
+!include AWSPUML/AWSCommon.puml
+!include AWSPUML/InternetOfThings/IoTCore.puml
+
+title "Processus de Paiement et Paiement Échelonné - TOUR-OPÉRATEUR\n(VERSION CIBLE - TO-BE)"
+
+|Client|
+start
+:Accès Interface\nClient Digitale;
+note right
+    - Site web responsive
+    - Application mobile
+    - Authentification sécurisée
+end note
+:Saisie Commande\nen Ligne;
+:Demande de Paiement;
+
+|Service Commercial|
+:Réception Automatique\nde la Commande;
+note right
+    - Intégration API
+    - Validation temps réel
+    - Synchronisation CRM
+end note
+
+|Service Comptabilité|
+:Évaluation Automatique\nde la Solvabilité;
+note right
+    - Scoring automatique
+    - Consultation bases externes
+    - Décision instantanée
+end note
+
+split
+    :Configuration du Plan\nde Paiement;
+note right
+    - Calcul automatique mensualités
+    - Application taux d'intérêt
+    - Génération contrat digital
+end note
+split again
+    :Validation Automatisée\nde la Transaction;
+note right
+    - Contrôles automatiques
+    - Validation technique
+    - Conformité réglementaire
+end note
+end split
+
+|Service Comptabilité|
+:Signature Électronique\ndu Contrat;
+note right
+    - Certificat électronique
+    - Horodatage qualifié
+    - Conservation probante
+end note
+
+|Prestataires Bancaires|
+:Intégration Bancaire\nTemps Réel;
+note right
+    - API REST sécurisée
+    - Protocole HTTPS
+    - Authentification OAuth
+end note
+:Exécution du Paiement;
+note right
+    - Traitement instantané
+    - Confirmation immédiate
+    - Notification client
+end note
+
+|Service Comptabilité|
+:Suivi en Temps Réel\ndes Paiements;
+note right
+    - Dashboard de suivi
+    - Alertes automatiques
+    - Analytics avancés
+end note
+
+|Client|
+:Gestion Proactive\ndes Impayés;
+note right
+    - Relances automatiques
+    - Proposition solutions
+    - Interface client dédiée
+end note
+
+|Client|
+:Fin du Processus;
+stop
+
+@enduml

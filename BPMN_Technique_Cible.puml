@@ -1,0 +1,116 @@
+@startuml BPMN_Technique_Paiement_Cible
+!theme plain
+skinparam backgroundColor #FEFEFE
+
+title "Diagramme BPMN Technique - Processus Paiement (Cible)\nTour-Opérateur"
+
+' Participants (Swimlanes)
+|Client| as Client
+|Service Commercial| as Commercial
+|Service Comptabilité| as Comptabilite
+|Prestataires Bancaires| as Banques
+|Systèmes Automatisés| as Systemes
+
+' Début du processus digital
+start
+:Accès Interface\nClient Digitale;
+note right : Authentification sécurisée\nSite web/Mobile
+
+:Saisie Commande\nen Ligne;
+note right : Formulaire digital\nValidation temps réel
+
+' Évaluation automatique
+:Évaluation Automatique\nde la Solvabilité;
+note right : Scoring automatique\nAPI externes
+if "Solvable ?" then (Oui)
+    :Configuration du Plan\nde Paiement;
+    note right : Calcul automatique\nOptions multiples
+
+    ' Configuration du paiement
+    split
+        :Signature Électronique\ndu Contrat;
+        note right : Certificat électronique\nHorodatage qualifié
+    split again
+        :Validation Automatisée\nde la Transaction;
+        note right : Contrôles automatiques\nConformité légale
+    end split
+
+    ' Intégration bancaire
+    :Intégration Bancaire\nTemps Réel;
+    note right : API REST sécurisée\nProtocole HTTPS
+
+    :Exécution du Paiement;
+    note right : Traitement instantané\nConfirmation immédiate
+
+    ' Suivi automatique
+    :Suivi en Temps Réel\ndes Paiements;
+    note right : Dashboard digital\nAlertes automatiques
+
+    if "Paiement Échelonné ?" then (Oui)
+        :Gestion Proactive\ndes Impayés;
+        note right : Relances automatiques\nSolutions IA
+    else (Non)
+        :Confirmation Finale;
+    endif
+
+else (Non)
+    :Proposition Alternatives\nde Paiement;
+    note right : Autres modes de paiement\nConseil automatisé
+    if "Alternative Acceptée ?" then (Oui)
+        :Reprise du Processus;
+    else (Non)
+        :Refus Définitif;
+    endif
+endif
+
+' Fin du processus
+:Archivage Digital\net Notification;
+note right : Conservation électronique\nNotification email/SMS
+
+stop
+
+' Styles BPMN
+skinparam {
+    Activity {
+        BackgroundColor #E0FFE0
+        BorderColor #333333
+        FontSize 10
+    }
+
+    Start {
+        BackgroundColor #32CD32
+        BorderColor #333333
+    }
+
+    End {
+        BackgroundColor #FF6347
+        BorderColor #333333
+    }
+
+    Actor {
+        BackgroundColor #E6F3FF
+        BorderColor #0066CC
+    }
+
+    Note {
+        BackgroundColor #E0E0FF
+        BorderColor #666666
+    }
+
+    Arrow {
+        Color #0066CC
+        Thickness 2
+    }
+}
+
+' Légende technique
+legend right
+    |= Élément |= Description |
+    | **Activités Vertes** | Processus automatisés |
+    | **API** | Intégration temps réel |
+    | **Signature** | Certificat électronique |
+    | **IA** | Décisions automatiques |
+    | **Dashboard** | Suivi temps réel |
+endlegend
+
+@enduml

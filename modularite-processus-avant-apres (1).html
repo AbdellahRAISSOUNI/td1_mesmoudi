@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techniques de Modularité des Processus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .legend {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .legend-title {
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .legend-items {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .section-title {
+            color: #4a5568;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .technique-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .card-title {
+            color: #4a5568;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-right: 100px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .before, .after {
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .before {
+            background: linear-gradient(135deg, #ffebe6 0%, #ffe0d9 100%);
+            border-left: 4px solid #e53e3e;
+        }
+
+        .after {
+            background: linear-gradient(135deg, #e6fff0 0%, #d9ffeb 100%);
+            border-left: 4px solid #38a169;
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .before .label {
+            color: #c53030;
+        }
+
+        .after .label {
+            color: #22543d;
+        }
+
+        .content {
+            color: #2d3748;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .example-box {
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #4299e1;
+            margin-bottom: 15px;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #2b6cb0;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .example-content {
+            color: #4a5568;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6ecff 100%);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #5a67d8;
+        }
+
+        .benefits-title {
+            font-weight: bold;
+            color: #434190;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .benefits-list {
+            color: #4a5568;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* Special styling for decomposition cards */
+        .decomposition-card {
+            grid-column: span 1;
+        }
+
+        .option-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .flow-visualization {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .flow-step {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .internal-step {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            color: #1e40af;
+        }
+
+        .external-step {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+        }
+
+        .arrow {
+            color: #6b7280;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Techniques de Modularité des Processus</h1>
+        <p class="subtitle">Réutilisation, Décomposition et Sous-traitance - Comparaison Avant/Après</p>
+
+        <div class="legend">
+            <div class="legend-title">📊 Légende</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #ffebe6 0%, #ffe0d9 100%); border-left: 3px solid #e53e3e;"></div>
+                    <span>Situation AVANT (non optimisée)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #e6fff0 0%, #d9ffeb 100%); border-left: 3px solid #38a169;"></div>
+                    <span>Situation APRÈS (optimisée)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #f0f4ff 0%, #e6ecff 100%); border-left: 3px solid #5a67d8;"></div>
+                    <span>Bénéfices obtenus</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Réutilisation -->
+        <div class="section-header">
+            <h2 class="section-title">♻️ Partie 1 : Réutilisation de Processus</h2>
+        </div>
+
+        <div class="cards-grid">
+            <div class="technique-card">
+                <div class="card-badge">Réutilisation</div>
+                <h3 class="card-title">📋 Processus de Validation Documentaire</h3>
+                <div class="comparison">
+                    <div class="before">
+                        <div class="label">❌ AVANT</div>
+                        <div class="content">Chaque type de document a son propre processus unique créé de zéro</div>
+                    </div>
+                    <div class="after">
+                        <div class="label">✅ APRÈS</div>
+                        <div class="content">Un processus générique réutilisable avec des instances spécialisées</div>
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <div class="example-title">📝 Processus générique (Modèle de référence)</div>
+                    <div class="example-content">
+                        1. Création/Préparation → 2. Contrôle qualité → 3. Correction → 4. Validation → 5. Diffusion
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">🔄 Instances dérivées</div>
+                    <div class="example-content">
+                        <strong>• Rapport mensuel:</strong> Chef projet → Resp. qualité → Direction<br>
+                        <strong>• Catalogue produit:</strong> Marketing → Juridique → Commercial<br>
+                        <strong>• Facture client:</strong> Facturation → Comptabilité → Finance
+                    </div>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefits-title">💡 Bénéfices</div>
+                    <div class="benefits-list">
+                        • Standardisation complète<br>
+                        • Réduction temps conception 80%<br>
+                        • Formation unifiée<br>
+                        • Maintenance centralisée
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Décomposition et Sous-traitance -->
+        <div class="section-header">
+            <h2 class="section-title">🧩 Partie 2 : Décomposition et Sous-traitance</h2>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Option 1: Décomposition -->
+            <div class="technique-card decomposition-card">
+                <div class="card-badge">Option 1</div>
+                <h3 class="card-title"><span class="option-number">1</span>Décomposition Simple (Affinage)</h3>
+                <div class="comparison">
+                    <div class="before">
+                        <div class="label">❌ AVANT</div>
+                        <div class="content">Activité monolithique "Recruter un collaborateur" non détaillée</div>
+                    </div>
+                    <div class="after">
+                        <div class="label">✅ APRÈS</div>
+                        <div class="content">8 sous-activités clairement définies et organisées en séquence</div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">📌 Détail de la décomposition</div>
+                    <div class="example-content">
+                        1. Rédiger offre → 2. Publier annonce → 3. Trier CV<br>
+                        4. Entretiens tél → 5. Entretiens physiques → 6. Vérifier références<br>
+                        7. Proposition embauche → 8. Intégration
+                    </div>
+                </div>
+
+                <div class="flow-visualization">
+                    <span class="flow-step internal-step">Tout en interne</span>
+                    <span class="arrow">→</span>
+                    <span class="flow-step internal-step">Processus détaillé</span>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefits-title">💡 Bénéfices</div>
+                    <div class="benefits-list">
+                        • Clarté des responsabilités<br>
+                        • Traçabilité complète<br>
+                        • Contrôle total du processus
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 2: Sous-traitance complète -->
+            <div class="technique-card decomposition-card">
+                <div class="card-badge">Option 2</div>
+                <h3 class="card-title"><span class="option-number">2</span>Sous-traitance Complète</h3>
+                <div class="comparison">
+                    <div class="before">
+                        <div class="label">❌ AVANT</div>
+                        <div class="content">Processus entièrement géré en interne avec ressources limitées</div>
+                    </div>
+                    <div class="after">
+                        <div class="label">✅ APRÈS</div>
+                        <div class="content">Délégation complète à un cabinet spécialisé avec échange structuré</div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">💼 Flux d'échange</div>
+                    <div class="example-content">
+                        <strong>→ Envoi:</strong> "Besoin développeur Java senior, 60-70k€"<br>
+                        <strong>⚙️ Cabinet:</strong> Recherche, présélection, tests techniques<br>
+                        <strong>← Retour:</strong> "3 candidats validés avec dossiers complets"
+                    </div>
+                </div>
+
+                <div class="flow-visualization">
+                    <span class="flow-step internal-step">Entreprise</span>
+                    <span class="arrow">→</span>
+                    <span class="flow-step external-step">Cabinet externe</span>
+                    <span class="arrow">→</span>
+                    <span class="flow-step internal-step">Décision finale</span>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefits-title">💡 Bénéfices</div>
+                    <div class="benefits-list">
+                        • Expertise spécialisée<br>
+                        • Gain de temps 70%<br>
+                        • Réseau étendu de candidats
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 3: Commande ponctuelle -->
+            <div class="technique-card decomposition-card">
+                <div class="card-badge">Option 3</div>
+                <h3 class="card-title"><span class="option-number">3</span>Commande avec Temporisation</h3>
+                <div class="comparison">
+                    <div class="before">
+                        <div class="label">❌ AVANT</div>
+                        <div class="content">Vérification références bloque tout le processus de recrutement</div>
+                    </div>
+                    <div class="after">
+                        <div class="label">✅ APRÈS</div>
+                        <div class="content">Tâche externalisée en parallèle sans bloquer les autres activités</div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">⏱️ Fonctionnement</div>
+                    <div class="example-content">
+                        <strong>1. Commande:</strong> "Vérifier références candidat X"<br>
+                        <strong>2. Attente:</strong> 48h (autres activités continuent)<br>
+                        <strong>3. Signal:</strong> "Vérifications OK" ou "Problème détecté"
+                    </div>
+                </div>
+
+                <div class="flow-visualization">
+                    <span class="flow-step internal-step">Processus principal</span>
+                    <span class="arrow">↘</span>
+                    <span class="flow-step external-step">Tâche externe</span>
+                    <span class="arrow">↗</span>
+                    <span class="flow-step internal-step">Continue sans blocage</span>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefits-title">💡 Bénéfices</div>
+                    <div class="benefits-list">
+                        • Parallélisation des tâches<br>
+                        • Pas d'interruption du flux<br>
+                        • Flexibilité maximale
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparaison finale -->
+        
+
+        <div class="summary-box">
+            <h3 style="color: #4a5568; margin-bottom: 10px;">💡 Synthèse et Recommandations</h3>
+            <p style="color: #718096; line-height: 1.6;">
+                <strong>Utilisez la décomposition</strong> pour les processus cœur de métier nécessitant un contrôle total.<br>
+                <strong>Optez pour la sous-traitance</strong> quand l'expertise externe apporte une vraie valeur ajoutée.<br>
+                <strong>Choisissez la temporisation</strong> pour des tâches ponctuelles non bloquantes.<br><br>
+                <em>🎯 La combinaison de ces approches permet une optimisation maximale des processus.</em>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

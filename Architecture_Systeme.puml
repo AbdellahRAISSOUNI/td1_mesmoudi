@@ -1,0 +1,153 @@
+@startuml Architecture_Systeme_Paiement
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v19.0/dist
+!include AWSPUML/AWSCommon.puml
+!include AWSPUML/InternetOfThings/IoTCore.puml
+!include AWSPUML/Database/DynamoDB.puml
+!include AWSPUML/Compute/Lambda.puml
+!include AWSPUML/API Gateway/API Gateway.puml
+
+title "Architecture Système - Processus de Paiement Digital\nTOUR-OPÉRATEUR"
+
+' Clients externes
+actor "CLIENTS" as Clients #LightBlue
+actor "PARTENAIRES\nBANCAIRES" as Partenaires #LightGreen
+
+' Interface client
+package "FRONT OFFICE" as Front #LightBlue {
+
+    package "Interface Client" as Interface #LightCyan {
+        database "Site Web\nResponsive" as Web #LightBlue
+        database "Application\nMobile" as Mobile #LightBlue
+        database "API REST\nClients" as APIClient #LightBlue
+    }
+
+    package "Authentification" as Auth #LightYellow {
+        database "SSO\n(Single Sign-On)" as SSO #LightYellow
+        database "OAuth 2.0\nOpenID Connect" as OAuth #LightYellow
+    }
+}
+
+' Back office
+package "BACK OFFICE" as Back #LightGreen {
+
+    package "Systèmes Métier" as Metier #LightGreen {
+        database "CRM\n(Client Management)" as CRM #LightGreen
+        database "ERP\n(Ressources)" as ERP #LightGreen
+        database "Système\nComptable" as Comptable #LightGreen
+    }
+
+    package "Paiement" as Paiement #LightCoral {
+        database "Plateforme\nPaiement" as Plateforme #LightCoral
+        database "API Gateway\nPaiement" as APIGateway #LightCoral
+        database "Microservices\nPaiement" as Microservices #LightCoral
+    }
+}
+
+' Systèmes tiers
+package "TIERS" as Tiers #LightGray {
+    database "Bases de Données\nExternes" as DBExternes #LightGray
+    database "Services de\nScoring" as Scoring #LightGray
+    database "Prestataires\nBancaires" as Banques #LightGray
+}
+
+' Infrastructure
+package "INFRASTRUCTURE" as Infra #LightSlateGray {
+    database "Cloud\n(AWS/Azure)" as Cloud #LightSlateGray
+    database "Base de Données\nPostgreSQL" as DB #LightSlateGray
+    database "Cache\nRedis" as Cache #LightSlateGray
+    database "File d'Attente\nRabbitMQ" as Queue #LightSlateGray
+}
+
+' Flux de données
+Clients --> Web : 1. Accès Interface
+Clients --> Mobile : 1. Commande Mobile
+Mobile --> APIClient : 2. Authentification
+Web --> APIClient : 2. Données Client
+
+APIClient --> Auth : 3. Validation
+Auth --> SSO : 4. Token JWT
+SSO --> APIClient : 5. Autorisation
+
+APIClient --> CRM : 6. Synchronisation
+APIClient --> ERP : 7. Commande
+CRM --> ERP : 8. Validation Client
+
+ERP --> Plateforme : 9. Demande Paiement
+Plateforme --> APIGateway : 10. Configuration
+APIGateway --> Microservices : 11. Traitement
+
+' Intégrations externes
+Microservices --> DBExternes : 12. Scoring
+Microservices --> Scoring : 13. Évaluation
+Microservices --> Banques : 14. API Bancaire
+
+' Infrastructure sous-jacente
+Plateforme --> Cloud : Support Cloud
+Microservices --> DB : Persistence
+Microservices --> Cache : Performance
+Microservices --> Queue : Asynchrone
+
+' Flux retours
+Banques --> Microservices : 15. Confirmation
+Microservices --> APIGateway : 16. Validation
+APIGateway --> Plateforme : 17. Statut
+Plateforme --> ERP : 18. Mise à jour
+ERP --> APIClient : 19. Notification
+APIClient --> Clients : 20. Confirmation
+
+' Styles
+skinparam backgroundColor #FEFEFE
+skinparam package {
+    BackgroundColor #F8F9FA
+    BorderColor #0066CC
+    BorderThickness 2
+    FontSize 11
+}
+
+skinparam database {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+    FontSize 9
+}
+
+skinparam actor {
+    BackgroundColor #E6F3FF
+    BorderColor #0066CC
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #333333
+    FontSize 8
+    Thickness 1.5
+}
+
+' Notes techniques
+note as SecurityNote
+    **SÉCURITÉ :**
+    - Chiffrement TLS 1.3
+    - Authentification OAuth 2.0
+    - API Gateway sécurisée
+    - Conformité PCI-DSS
+end note
+
+note as PerformanceNote
+    **PERFORMANCE :**
+    - Cache distribué Redis
+    - File d'attente asynchrone
+    - Microservices scalables
+    - Base de données optimisée
+end note
+
+' Légende
+legend right
+    |= Couche |= Composants |= Fonction |
+    | **Interface** | Web, Mobile, API | Interaction client |
+    | **Auth** | SSO, OAuth | Sécurité accès |
+    | **Métier** | CRM, ERP, Comptable | Gestion opérationnelle |
+    | **Paiement** | Plateforme, API, Micro | Traitement financier |
+    | **Tiers** | DB, Scoring, Banques | Services externes |
+    | **Infra** | Cloud, DB, Cache | Support technique |
+endlegend
+
+@enduml

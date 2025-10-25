@@ -1,0 +1,96 @@
+@startuml Matrice_Correspondance_Processus_Objectifs
+title "Matrice de Correspondance\nProcessus Métier vs Objectifs Stratégiques SI"
+
+' Définition des processus
+package "PROCESSUS MÉTIER" as Processus #LightBlue {
+    enum "PAIEMENT\nCOMPTANT" as P1 #LightGreen
+    enum "PAIEMENT\nÉCHELONNÉ" as P2 #LightYellow
+    enum "VALIDATION\nBANCAIRE" as P3 #LightPink
+    enum "SUIVI\nPAIEMENTS" as P4 #LightCyan
+}
+
+' Définition des objectifs
+package "OBJECTIFS STRATÉGIQUES SI" as Objectifs #LightCoral {
+    enum "RÉDUCTION\nDÉLAIS" as O1 #LightGreen
+    enum "SÉCURISATION\nTRANSACTIONS" as O2 #LightYellow
+    enum "SATISFACTION\nCLIENT" as O3 #LightPink
+    enum "AUTOMATISATION\nCALCULS" as O4 #LightCyan
+    enum "GESTION\nIMPAYÉS" as O5 #LightCoral
+    enum "CONFORMITÉ\nRÉGLEMENTAIRE" as O6 #LightGray
+    enum "INTÉGRATION\nTEMPS RÉEL" as O7 #LightBlue
+    enum "TRAÇABILITÉ\nCOMPLÈTE" as O8 #LightSlateGray
+}
+
+' Correspondances (croisements)
+P1 --> O1 : **ÉLEVÉE** \n-70% délais
+P1 --> O2 : **ÉLEVÉE** \nFraud=0%
+P1 --> O3 : **ÉLEVÉE** \nScore>4.5/5
+P1 --> O7 : **MOYENNE** \nAPI<30s
+P1 --> O8 : **MOYENNE** \n100%
+
+P2 --> O1 : **ÉLEVÉE** \n-50% délais
+P2 --> O4 : **ÉLEVÉE** \nAuto mensualités
+P2 --> O5 : **ÉLEVÉE** \n<1% impayés
+P2 --> O6 : **ÉLEVÉE** \nConformité=100%
+P2 --> O8 : **MOYENNE** \nSuivi temps réel
+
+P3 --> O2 : **MOYENNE** \nValidation auto
+P3 --> O6 : **MOYENNE** \nConformité
+P3 --> O7 : **MOYENNE** \nAPI temps réel
+P3 --> O8 : **MOYENNE** \nTraçabilité
+
+P4 --> O3 : **MOYENNE** \nAlertes client
+P4 --> O5 : **MOYENNE** \nRecouvrement>98%
+P4 --> O8 : **MOYENNE** \nReporting<1h
+
+' Styles
+skinparam backgroundColor #FEFEFE
+skinparam package {
+    BackgroundColor #F8F9FA
+    BorderColor #0066CC
+    BorderThickness 2
+    FontSize 12
+}
+
+skinparam enum {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #0066CC
+    FontSize 8
+    Thickness 1
+}
+
+' Notes de priorité
+note as PriorityNote
+    **LÉGENDE PRIORITÉS :**
+    **ÉLEVÉE** = Impact direct client/finance
+    **MOYENNE** = Amélioration opérationnelle
+end note
+
+' Indicateurs de performance
+note as KPINote
+    **INDICATEURS CLÉS :**
+    - Taux transactions < 5 min
+    - Taux fraude = 0%
+    - Score satisfaction > 4.5/5
+    - Taux approbation < 2h
+    - Taux impayés < 1%
+    - Taux conformité = 100%
+end note
+
+' Métriques de succès
+legend right
+    |= Priorité |= Métriques |= Cible |
+    | **ÉLEVÉE** | Taux satisfaction | > 4.5/5 |
+    | **ÉLEVÉE** | Délais traitement | < 5 min |
+    | **ÉLEVÉE** | Taux fraude | = 0% |
+    | **ÉLEVÉE** | Taux conformité | = 100% |
+    | **MOYENNE** | Taux erreur | < 0.1% |
+    | **MOYENNE** | Couverture traçabilité | = 100% |
+endlegend
+
+@enduml

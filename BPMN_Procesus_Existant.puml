@@ -1,0 +1,71 @@
+@startuml BPMN_Procesus_Paiement_Existant
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v19.0/dist
+!include AWSPUML/AWSCommon.puml
+!include AWSPUML/InternetOfThings/IoTCore.puml
+
+title "Processus de Paiement et Paiement Échelonné - TOUR-OPÉRATEUR\n(VERSION EXISTANTE - AS-IS)"
+
+|Client|
+start
+:Commande de Voyage avec\nDemande de Paiement;
+
+|Service Commercial|
+:Réception de la\nDemande de Paiement;
+:Vérification des\nInformations Client;
+:Saisie de la Commande;
+
+|Service Comptabilité|
+:Vérification de la\nSolvabilité Client;
+note right
+    - Consultation fichiers clients
+    - Analyse capacité de paiement
+    - Validation manuelle
+end note
+
+split
+    :Proposition Modes de Paiement;
+split again
+    :Calcul des Mensualités\n(avec Intérêts);
+note right
+    - Taux d'intérêt appliqué
+    - Nombre d'échéances
+    - Montant mensuel
+end note
+end split
+
+|Service Comptabilité|
+:Saisie Manuelle du\nContrat de Paiement;
+:Validation Comptable;
+note right
+    - Contrôle des montants
+    - Validation des conditions
+    - Approbation finale
+end note
+
+split
+    :Signature Manuelle\ndu Contrat;
+split again
+    :Envoi aux Prestataires\nBancaires;
+end split
+
+|Prestataires Bancaires|
+:Traitement du Paiement;
+note right
+    - Vérification technique
+    - Exécution transaction
+    - Confirmation paiement
+end note
+
+|Service Comptabilité|
+:Suivi des Échéances\net Relances;
+note right
+    - Relances automatiques
+    - Gestion des impayés
+    - Suivi des remboursements
+end note
+
+|Client|
+:Fin du Processus;
+stop
+
+@enduml

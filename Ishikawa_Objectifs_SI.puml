@@ -1,0 +1,84 @@
+@startuml Diagramme_Ishikawa_Objectifs_SI
+title "Diagramme Ishikawa - Causes de non-digitalisation du Processus de Paiement\nOBJECTIF : DIGITALISER LE PROCESSUS DE PAIEMENT"
+
+' Flèche principale (épine dorsale)
+note as MainArrow
+    **OBJECTIF PRINCIPAL**
+    **DIGITALISER LE PROCESSUS DE PAIEMENT**
+end note
+
+' Arête principale
+MainArrow -> Right
+
+' Branche PERSONNES
+Right --> People : PERSONNES
+People --> ManqueFormation : Manque de formation\ndigitale du personnel
+People --> ResistanceChangement : Résistance au\nchangement des équipes
+People --> CompetencesLimitees : Compétences IT\nlimitées en finance
+People --> ChargeTravail : Charge de travail\nélevée (pas de temps)
+
+' Branche PROCÉDURES
+Right --> Procedures : PROCÉDURES
+Procedures --> ProcessusManuel : Processus manuel\ncomplexe et long
+Procedures --> MultiplesSaisies : Multiples saisies\nd'information
+Procedures --> ControlesManuels : Contrôles manuels\nrépétitifs
+Procedures --> DocumentsPapier : Documents papier\ndifficiles à tracer
+Procedures --> PasWorkflow : Absence de workflow\ndigital standardisé
+
+' Branche MATÉRIELS
+Right --> Materiels : MATÉRIELS
+Materiels --> OutilsObsoletes : Outils informatiques\nobsolètes
+Materiels --> InterfaceClient : Pas d'interface client\ndigitale moderne
+Materiels --> SystemesNonIntegrees : Systèmes non intégrés\nentre eux
+Materiels --> SecuriteLimitee : Sécurité limitée des\ntransactions
+Materiels --> Performance : Performance insuffisante\ndes équipements
+
+' Branche ENVIRONNEMENT
+Right --> Environnement : ENVIRONNEMENT
+Environnement --> Reglementations : Réglementations\nfinancières strictes
+Environnement --> Concurrence : Concurrence digitale\nagressive
+Environnement --> AttentesClients : Attentes clients\nmodernes et digitales
+Environnement --> EvolutionTechno : Évolution rapide des\ntechnologies de paiement
+Environnement --> PressionMarche : Pression du marché\npour la digitalisation
+
+' Branche MÉTHODES
+Right --> Methodes : MÉTHODES
+Methodes --> PasWorkflow : Pas de workflow\ndigital organisé
+Methodes --> GestionExceptions : Gestion manuelle des\nexceptions et erreurs
+Methodes --> SuiviManuel : Suivi manuel des\npaiements et échéances
+Methodes --> ReportingLimite : Reporting limité et\nnon temps réel
+Methodes --> Communication : Communication interne\nlimitée sur les objectifs
+
+' Branche MATÉRIAUX
+Right --> Materiaux : MATÉRIAUX
+Materiaux --> DonneesDispersees : Données dispersées\ndans plusieurs systèmes
+Materiaux --> DocumentsPhysiques : Documents physiques\ndifficiles à numériser
+Materiaux --> PasAPI : Pas d'API bancaires\npour intégration
+Materiaux --> InterfacesLimitees : Interfaces limitées avec\nles prestataires
+Materiaux --> ArchivesPapier : Archives papier\nvolumineuses
+
+' Styles et couleurs
+skinparam backgroundColor #FEFEFE
+skinparam note {
+    BackgroundColor #E6F3FF
+    BorderColor #0066CC
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #333333
+    FontSize 9
+}
+
+' Légende
+legend right
+    |= Cause |= Description |
+    | **PERSONNES** | Facteurs humains |
+    | **PROCÉDURES** | Processus et méthodes |
+    | **MATÉRIELS** | Équipements et outils |
+    | **ENVIRONNEMENT** | Contexte externe |
+    | **MÉTHODES** | Organisation du travail |
+    | **MATÉRIAUX** | Données et informations |
+endlegend
+
+@enduml

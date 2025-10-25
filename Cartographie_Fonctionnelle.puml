@@ -1,0 +1,108 @@
+@startuml Cartographie_Fonctionnelle_Paiement
+title "Cartographie Fonctionnelle - Processus de Paiement\nTOUR-OPÉRATEUR"
+
+' Définition des acteurs
+actor "CLIENT" as Client #LightBlue
+actor "SERVICE\nCOMMERCIAL" as Commercial #LightGreen
+actor "SERVICE\nCOMPTABILITÉ" as Comptabilite #LightYellow
+actor "SERVICE\nJURIDIQUE" as Juridique #LightPink
+actor "PRESTATAIRES\nBANCAIRES" as Banques #LightGray
+actor "SERVICE\nINFORMATIQUE" as IT #LightCyan
+
+' Définition des systèmes
+database "CRM\n(Client Relationship\nManagement)" as CRM #LightBlue
+database "ERP\n(Enterprise Resource\nPlanning)" as ERP #LightGreen
+database "SYSTÈME\nCOMPTABLE" as Comptable #LightYellow
+database "SYSTÈME\nBANCAIRE" as Bancaire #LightGray
+
+' Groupement des acteurs par fonction
+package "FRONT OFFICE" as Front #LightBlue {
+    Client
+    Commercial
+    CRM
+}
+
+package "MIDDLE OFFICE" as Middle #LightYellow {
+    Comptabilite
+    Juridique
+    ERP
+    Comptable
+}
+
+package "BACK OFFICE" as Back #LightGray {
+    Banques
+    Bancaire
+}
+
+package "SUPPORT" as Support #LightCyan {
+    IT
+}
+
+' Flux principaux du processus
+Client --> Commercial : 1. Commande de Voyage
+Commercial --> Comptabilite : 2. Demande de Paiement
+Comptabilite --> Juridique : 3. Validation Juridique
+Juridique --> Comptabilite : 4. Contrat Validé
+
+' Flux de paiement
+Comptabilite --> Banques : 5. Exécution Paiement
+Banques --> Comptabilite : 6. Confirmation
+Comptabilite --> Client : 7. Reçu Paiement
+
+' Flux de support IT
+IT --> CRM : Support Technique
+IT --> ERP : Maintenance
+IT --> Comptable : Développement
+IT --> Bancaire : Intégration API
+
+' Flux de reporting et contrôle
+Comptabilite --> ERP : Saisie Comptable
+ERP --> Comptabilite : Reporting Financier
+Juridique --> ERP : Conformité
+
+' Styles
+skinparam backgroundColor #FEFEFE
+skinparam package {
+    BackgroundColor #F0F8FF
+    BorderColor #0066CC
+    BorderThickness 2
+    FontSize 12
+}
+
+skinparam actor {
+    BackgroundColor #E6F3FF
+    BorderColor #0066CC
+    FontSize 11
+}
+
+skinparam database {
+    BackgroundColor #F0F0F0
+    BorderColor #333333
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #333333
+    FontSize 9
+    Thickness 2
+}
+
+' Notes sur les flux
+note right of Client : **CLIENT**\n- Particuliers\n- Entreprises\n- Agences de voyage
+note right of Commercial : **SERVICE COMMERCIAL**\n- Prise de commande\n- Conseil client\n- Suivi relationnel
+note right of Comptabilite : **SERVICE COMPTABILITÉ**\n- Validation financière\n- Gestion contrats\n- Suivi paiements
+note right of Juridique : **SERVICE JURIDIQUE**\n- Rédaction contrats\n- Validation légale\n- Conformité
+note right of Banques : **PRESTATAIRES BANCAIRES**\n- Traitement technique\n- Sécurisation\n- Exécution
+note right of IT : **SERVICE INFORMATIQUE**\n- Support technique\n- Maintenance systèmes\n- Évolution applicative
+
+' Légende
+legend right
+    |= Flux |= Description |
+    | **1-2** | Commande et demande |
+    | **3-4** | Validation juridique |
+    | **5-6** | Exécution bancaire |
+    | **7** | Confirmation client |
+    | **IT** | Support technique |
+endlegend
+
+@enduml
