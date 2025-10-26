@@ -269,7 +269,7 @@
 ## 🎯 CONSEILS DE PRÉSENTATION
 
 ### **👥 Coordination entre présentateurs :**
-- **Abdellah :** Introduction, contexte, vision cible, matrice, conclusion (meilleures parties)
+- **Abdellah :** Introduction, contexte, vision cible, matrice, conclusion
 - **Marwane :** BPMN existant, BPMN cible, architecture, Ishikawa, transformation
 - **Transitions :** "Je passe la parole à [Nom]" ou "Je reprends la parole pour..."
 
