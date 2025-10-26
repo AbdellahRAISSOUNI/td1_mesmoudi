@@ -406,8 +406,8 @@ c'est l'avenir du tourisme organisé »
 - **Slides 4-5 :** 3'00 (BPMN Existant) - **Marwane**
 - **Slides 6-7 :** 3'00 (Vision + BPMN Cible) - **Abdellah**
 - **Slide 8 :** 2'45 (Architecture + diagram 6.png) - **Marwane**
-- **Slide 9 :** 3'00 (Ishikawa) - **Abdellah**
-- **Slide 10 :** 3'00 (Matrice) - **Marwane**
+- **Slide 9 :** 3'00 (Ishikawa) - **Marwane**
+- **Slide 10 :** 3'00 (Matrice) - **Abdellah**
 - **Slide 11 :** 2'30 (Transformation) - **Marwane**
 - **Slide 12 :** 2'00 (Conclusion) - **Abdellah**
 - **Slide 13 :** 2'00 (Questions) - **Tous**

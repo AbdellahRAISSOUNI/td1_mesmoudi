@@ -59,8 +59,8 @@ Ce dossier contient tous les éléments nécessaires pour votre **présentation 
 | **BPMN Existant** | 3'00 | 4-5 | Marwane |
 | **Vision Cible** | 3'00 | 6-7 | Abdellah |
 | **Architecture** | 2'45 | 8 | Marwane |
-| **Ishikawa** | 3'00 | 9 | Abdellah |
-| **Matrice** | 3'00 | 10 | Marwane |
+| **Ishikawa** | 3'00 | 9 | Marwane |
+| **Matrice** | 3'00 | 10 | Abdellah |
 | **Transformation** | 2'30 | 11 | Marwane |
 | **Conclusion** | 2'00 | 12 | Abdellah |
 | **Questions** | 2'00 | 13 | Tous |

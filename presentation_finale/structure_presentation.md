@@ -258,8 +258,8 @@
 | Vision Cible | 3'00 | Abdellah | BPMN cible |
 | BPMN Cible | 3'00 | Marwane | 2 (1).png (zoom) |
 | Architecture | 2'45 | Marwane | 3 (1).png + diagram 6.png |
-| Ishikawa | 3'00 | Abdellah | shikawa.png (zoom) |
-| Matrice | 3'00 | Marwane | matrice.png (zoom) |
+| Ishikawa | 3'00 | Marwane | shikawa.png (zoom) |
+| Matrice | 3'00 | Abdellah | matrice.png (zoom) |
 | Transformation | 2'30 | Marwane | 5 (1).png |
 | Conclusion | 2'00 | Abdellah | last one.png |
 | Questions | 2'00 | Tous | Index final |

@@ -14,7 +14,7 @@ J'ai modifié tous les fichiers du dossier `presentation_finale/` pour remplacer
 - **Slides 6-7 :** Vision cible et objectifs
 - **Slide 9 :** Diagramme Ishikawa (5M)
 - **Slide 12 :** Conclusion
-- **Slide 13 :** Questions (avec Marwane)
+- **Slide 13 :** Questions (tous)
 
 **⏱️ Temps total : ~10 minutes**
 
@@ -74,21 +74,21 @@ J'ai modifié tous les fichiers du dossier `presentation_finale/` pour remplacer
 | **Contexte** | 1'30 | **Abdellah** | Problématique actuelle |
 | **BPMN Existant** | 3'00 | **Marwane** | 6 étapes manuelles |
 | **Vision Cible** | 3'00 | **Abdellah** | Bénéfices et objectifs |
-| **Architecture** | 2'30 | **Marwane** | 4 couches techniques |
-| **Ishikawa** | 3'00 | **Abdellah** | 5M causes racines |
-| **Matrice** | 3'00 | **Marwane** | Processus vs Objectifs |
+| **Architecture** | 2'45 | **Marwane** | 4 couches techniques |
+| **Ishikawa** | 3'00 | **Marwane** | 5M causes racines |
+| **Matrice** | 3'00 | **Abdellah** | Processus vs Objectifs |
 | **Transformation** | 2'30 | **Marwane** | 3 phases d'implémentation |
 | **Conclusion** | 2'00 | **Abdellah** | Recommandations finales |
 | **Questions** | 2'00 | **Tous** | Réponses collectives |
 
-**Total : 18 minutes** ✅
+**Total : 18 minutes 30 secondes** ✅
 
 ---
 
 ## 🎯 VALIDATION FINALE
 
 ✅ **Noms changés :** Aya → Abdellah, Collègue → Marwane
-✅ **Meilleures parties à Abdellah :** Introduction, Vision, Ishikawa, Conclusion
+✅ **Meilleures parties à Abdellah :** Introduction, Vision, Matrice, Conclusion
 ✅ **Transitions fluides :** Entre chaque section
 ✅ **Timing respecté :** 18 minutes 30 secondes (respect des 20 min max)
 ✅ **Conformité :** Email professeur et TD Vision Métier
@@ -102,8 +102,8 @@ J'ai modifié tous les fichiers du dossier `presentation_finale/` pour remplacer
 3. **diagram 6.png** → Slide 8 (Architecture détaillée)
 4. **2 (1).png** → Slide 7 (BPMN cible)
 5. **3 (1).png** → Slide 8 (Architecture système)
-6. **shikawa.png** → Slide 9 (Diagramme Ishikawa)
-7. **matrice.png** → Slide 10 (Matrice correspondance)
+6. **shikawa.png** → Slide 9 (Diagramme Ishikawa) - Marwane
+7. **matrice.png** → Slide 10 (Matrice correspondance) - Abdellah
 8. **5 (1).png** → Slide 11 (Plan transformation)
 9. **last one.png** → Slide 12 (Conclusion)
 10. **index.png** → Slides 2 et 13 (Sommaire et fin)

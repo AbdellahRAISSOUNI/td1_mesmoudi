@@ -153,11 +153,11 @@
 - Zoom 2 (1:00) : Processus automatisé
 - Zoom 3 (1:45) : Architecture détaillée (diagram 6.png)
 
-**📝 Transition :** "Je passe la parole à Abdellah qui va analyser les causes avec le diagramme Ishikawa."
+**📝 Transition :** "Je rends la parole à Marwane qui va analyser les causes avec le diagramme Ishikawa."
 
 ---
 
-### **11:00 - 14:00 | SLIDE 9 : DIAGRAMME ISHIKAWA** *(Abdellah)*
+### **11:00 - 14:00 | SLIDE 9 : DIAGRAMME ISHIKAWA** *(Marwane)*
 **🎯 Actions :**
 - Présenter chaque branche 5M
 - Expliquer les causes identifiées
@@ -185,11 +185,11 @@
 - Zoom 4 (0:30) : Environnement
 - Zoom 5 (0:30) : Méthodes
 
-**📝 Transition :** "Je rends maintenant la parole à Marwane pour la matrice de correspondance."
+**📝 Transition :** "Je passe la parole à Abdellah pour la matrice de correspondance."
 
 ---
 
-### **14:00 - 17:30 | SLIDE 10-11 : MATRICE + TRANSFORMATION** *(Marwane)*
+### **14:00 - 17:30 | SLIDE 10-11 : MATRICE + TRANSFORMATION** *(Abdellah)*
 **🎯 Actions :**
 - Expliquer les priorités
 - Montrer les indicateurs mesurables
@@ -217,7 +217,7 @@
 - Zoom 2 (1:00) : Processus Paiement Échelonné
 - Zoom 3 (1:00) : Plan de transformation
 
-**📝 Transition :** "Je passe la parole à Abdellah pour nos conclusions et recommandations."
+**📝 Transition :** "Je passe maintenant la parole à Abdellah pour nos conclusions et recommandations."
 
 ---
 
@@ -269,9 +269,9 @@
 ## 🎯 CONSEILS DE PRÉSENTATION
 
 ### **👥 Coordination entre présentateurs :**
-- **Abdellah :** Introduction, contexte, vision cible, Ishikawa, conclusion (meilleures parties)
-- **Marwane :** BPMN existant, BPMN cible, architecture, matrice, transformation
-- **Transitions :** "Je passe la parole à [Nom]" ou "Merci, continuons avec..."
+- **Abdellah :** Introduction, contexte, vision cible, matrice, conclusion (meilleures parties)
+- **Marwane :** BPMN existant, BPMN cible, architecture, Ishikawa, transformation
+- **Transitions :** "Je passe la parole à [Nom]" ou "Je reprends la parole pour..."
 
 ### **🖼️ Gestion des zooms :**
 1. **Préparer** des slides de zoom dans PowerPoint

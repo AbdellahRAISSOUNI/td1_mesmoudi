@@ -72,14 +72,14 @@
 - [ ] **Slides 1-2 :** Introduction et sommaire
 - [ ] **Slide 3 :** Contexte et problématique
 - [ ] **Slide 6 :** Vision cible et objectifs
-- [ ] **Slide 9 :** Diagramme Ishikawa
+- [ ] **Slide 10 :** Matrice de correspondance - Abdellah
 - [ ] **Slide 12 :** Conclusion
 - [ ] **Slide 13 :** Questions (avec Marwane)
 
 ### **👨 Marwane (Présentateur 2) :**
-- [ ] **Slide 4 :** BPMN processus existant
+- [ ] **Slides 4-5 :** BPMN processus existant
 - [ ] **Slides 7-8 :** BPMN cible et architecture
-- [ ] **Slide 10 :** Matrice de correspondance
+- [ ] **Slide 9 :** Diagramme Ishikawa - Marwane
 - [ ] **Slide 11 :** Plan de transformation
 - [ ] **Slide 13 :** Questions (avec Abdellah)
 
